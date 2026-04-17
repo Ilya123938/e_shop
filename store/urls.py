@@ -6,7 +6,7 @@ from django.conf.urls.static import static
 app_name = 'store'
 
 urlpatterns = [
-    path('',views.product_list,name='product_list'),
+    path('product_list',views.product_list,name='product_list'),
     path('category/<slug:slug>/', views.products_by_category, name='products_by_category'),
     path('product_search/',views.product_search,name='product_search'),
     path('product/<int:id>/',views.product_details,name='product_details'),
