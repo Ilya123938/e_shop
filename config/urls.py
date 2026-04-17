@@ -21,13 +21,7 @@ from django.conf.urls.static import static
 
 from  django.conf.urls.i18n import i18n_patterns
 
-#rest framework
-from rest_framework import routers
-from account.views import AccountViewSet
-router = routers.DefaultRouter()
-router.register(r'account',AccountViewSet)
-#jwt
-from rest_framework_simplejwt.views import TokenObtainPairView,TokenRefreshView
+
 
 urlpatterns = [
    
@@ -42,11 +36,7 @@ urlpatterns += i18n_patterns(
     path('cart/',include('cart.urls',namespace='cart')),
     path('orders/',include('orders.urls',namespace='orders')),
     path('coupons/',include('coupons.urls',namespace='coupons')),
-    #api urls
-    path('api/v1/',include(router.urls)),
-    #jwt
-    path('api/v1/token/', TokenObtainPairView.as_view(), name='token_obtain_pair'),
-    path('api/v1/token/refresh/', TokenRefreshView.as_view(), name='token_refresh'),
+ 
     
 
     

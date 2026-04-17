@@ -128,40 +128,4 @@ def log_out(request):
 
 
 
-#rest framework
-from rest_framework import viewsets, permissions
-from rest_framework.exceptions import PermissionDenied
-from .models import Account
-from .serializers import AccountSerializer
-
-class AccountViewSet(viewsets.ModelViewSet):
-    queryset = Account.objects.all()
-    
-    serializer_class = AccountSerializer
-    permission_classes = [permissions.IsAuthenticated]
-
-
-    
-# account/views.py
-from rest_framework.views import APIView
-from rest_framework.response import Response
-from rest_framework import status
-from rest_framework.permissions import IsAuthenticated
-from rest_framework_simplejwt.tokens import RefreshToken, TokenError
-
-class LogoutView(APIView):
-    permission_classes = [IsAuthenticated]
-
-    def post(self, request):
-        try:
-            refresh_token = request.data["refresh"]
-            token = RefreshToken(refresh_token)
-            token.blacklist()  # هذا يحظر التوكن
-            return Response({"success": True, "message": "تم تسجيل الخروج بنجاح ✅"}, status=status.HTTP_205_RESET_CONTENT)
-        except KeyError:
-            return Response({"success": False, "message": "لم يتم إرسال الريفريش توكن ❌"}, status=status.HTTP_400_BAD_REQUEST)
-        except TokenError:
-            return Response({"success": False, "message": "التوكن غير صالح أو منتهي الصلاحية ❌"}, status=status.HTTP_400_BAD_REQUEST)
-
-
 

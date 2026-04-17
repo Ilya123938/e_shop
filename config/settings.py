@@ -96,15 +96,10 @@ WSGI_APPLICATION = 'config.wsgi.application'
 # https://docs.djangoproject.com/en/6.0/ref/settings/#databases
 DATABASES = {
     'default': {
-        'ENGINE': config('DB_ENGINE', default='django.db.backends.sqlite3'),
-        'NAME': config('DB_NAME', default=BASE_DIR / 'db.sqlite3'),
-        'USER': config('DB_USER', default=''),
-        'PASSWORD': config('DB_PASSWORD', default=''),
-        'HOST': config('DB_HOST', default=''),
-        'PORT': config('DB_PORT', default=''),
+        'ENGINE': 'django.db.backends.sqlite3',
+        'NAME': BASE_DIR / 'db.sqlite3',
     }
 }
-
 
 # Password validation
 # https://docs.djangoproject.com/en/6.0/ref/settings/#auth-password-validators
@@ -168,25 +163,25 @@ MESSAGE_TAGS = {
     messages.ERROR: 'danger',
 }
 
-if config('REDIS_LOCATION', default=''):
-    CACHES = {
-        'default': {
-            'BACKEND': 'django_redis.cache.RedisCache',
-            'LOCATION': config('REDIS_LOCATION'),
-            'OPTIONS': {
-                'CLIENT_CLASS': 'django_redis.client.DefaultClient',
-            }
-        }
-    }
-else:
-    CACHES = {
-        'default': {
-            'BACKEND': 'django.core.cache.backends.locmem.LocMemCache',
-        }
-    }
+#if config('REDIS_LOCATION', default=''):
+#    CACHES = {
+#        'default': {
+#            'BACKEND': 'django_redis.cache.RedisCache',
+#           'LOCATION': config('REDIS_LOCATION'),
+#            'OPTIONS': {
+#                'CLIENT_CLASS': 'django_redis.client.DefaultClient',
+#            }
+#        }
+#    }
+#else:
+#    CACHES = {
+#     'default': {
+#            'BACKEND': 'django.core.cache.backends.locmem.LocMemCache',
+#       }
+#    }
 
-CELERY_BROKER_URL = config('CELERY_BROKER_URL', default='')
-CELERY_RESULT_BACKEND = config('CELERY_RESULT_BACKEND', default='')
+#CELERY_BROKER_URL = config('CELERY_BROKER_URL', default='')
+#CELERY_RESULT_BACKEND = config('CELERY_RESULT_BACKEND', default='')
 
 LANGUAGES = [
     ('en', _('English')),
