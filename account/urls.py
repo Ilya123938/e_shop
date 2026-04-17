@@ -6,7 +6,7 @@ app_name = 'accounts'
 
 urlpatterns=[
     path('register/',views.register,name='register'),
-    path('home/',views.home,name='home'),
+   
     path('login/',views.mylogin,name='login'),
     path('logout/',views.log_out,name='logout'),
     path('profile/', views.profile, name='profile'),
