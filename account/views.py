@@ -14,8 +14,7 @@ from .forms import RegisterForm, AccountUpdateForm
 from .models import Account
 
 
-def home(request):
-    return render(request, 'accounts/home.html')
+
 
 
 def register(request):
